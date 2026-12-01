@@ -31,7 +31,7 @@
 <link rel="preload" href="fonts/marker.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:400 900;font-stretch:100% 125%;font-display:swap}@font-face{font-family:"Permanent Marker";src:url(fonts/marker.woff2) format("woff2");font-weight:400;font-display:swap}.nw{white-space:nowrap}
 @media (max-width:899px){.hero2 h1{font-size:clamp(30px,8.5vw,46px);line-height:.98}.lede{font-size:17px;line-height:1.45}}
-.fromvid{margin:0;font-weight:600;font-size:15px;white-space:nowrap;justify-self:start}
+.fromvid{margin:0;font-weight:600;font-size:15px;justify-self:start}
 .fromvid a{display:inline-block;padding:6px 0}
 .fromvid a{color:#000}
 .thanks .soc{margin-top:12px}.thanks .soc a{color:#000;background:#fff;border-color:#000}
@@ -721,7 +721,7 @@ ol.how li>div{overflow-wrap:break-word}
         <p class="legal">By joining you confirm you're 13 or older (16 in the EU/UK) and agree to our <a href="terms/">Terms</a> and <a href="privacy/">Privacy Policy</a>.</p>
       </div>
     </form>
-    <p class="fromvid" id="fromvid" hidden>Saw it on <span id="fromname">TikTok</span>? <a href="#figures">See all 96 figures</a></p>
+    <p class="fromvid" id="fromvid" hidden>Saw it on <span id="fromname">TikTok</span>? <a href="mailto:hello@pricemybin.com?subject=Check%20my%20LEGO%20bin&amp;body=Photo%20attached.%20">Email us your bin photo, we check it free</a></p>
   </div>
   </main>
 </div>
@@ -1767,6 +1767,7 @@ window.addEventListener("load", function () { setTimeout(function () {
     else if (el.matches(".faq summary")) { var d = el.parentNode; if (!d.open) track("faq", el.textContent.trim()); }
     else if (el.matches("#glock")) once("g:start", function () { track("game", "start"); });
     else if (el.matches(".social a, .foot2 .soc a")) track("social", el.textContent.trim().toLowerCase());
+    if (el.matches('a[href^="mailto:"]')) { var mp = el.closest("[id]"); track("cta", "mail-" + (el.matches(".fromvid a") ? "fromvid" : el.matches(".mailphoto") ? "thanks" : mp ? mp.id : "page")); flush(); }
   }, true);
   document.addEventListener("pmb:signup", function () { track("signup"); });
   document.addEventListener("pmb:game", function (e) { track("game", e.detail || "done"); });
