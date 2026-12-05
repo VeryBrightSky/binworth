@@ -1360,7 +1360,7 @@ window.addEventListener("load", function () { setTimeout(function () {
   function srcFor(email) { var c = myCode(email), s = source + "|m:" + c; if (ref && ref !== c) s += "|r:" + ref; return s; }
   function linkFor(code) { return location.origin + "/?src=share" + (code ? "&r=" + code : ""); }
   var savedCode = ""; try { savedCode = localStorage.getItem("pmb_code") || ""; } catch (e) {}
-  var NAMES = { tt: "TikTok", ig: "Instagram", yt: "YouTube" };
+  var NAMES = { tt: "TikTok", ig: "Instagram", yt: "YouTube", ytrel: "YouTube" };
   (function () {
     var ff = document.getElementById("fromfriend"); if (!ff) return;
     var joinedAlready = false; try { joinedAlready = localStorage.getItem("bw_joined") === "1"; } catch (e) {}
